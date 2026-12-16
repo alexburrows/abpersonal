@@ -74,13 +74,25 @@ export function buildStructuredData({
         jobTitle: "CTO, Solution Architect & Full-Stack Developer",
         description: DEFAULT_DESCRIPTION,
         email: "mailto:hello@alexburrows.net",
+        knowsLanguage: "en-GB",
         address: {
           "@type": "PostalAddress",
           addressRegion: "Hampshire",
           addressCountry: "GB",
         },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "enquiries",
+          email: "hello@alexburrows.net",
+          url: `${SITE_URL}/#contact`,
+          availableLanguage: "English",
+        },
         worksFor: {
           "@id": orgId,
+        },
+        memberOf: {
+          "@type": "Organization",
+          name: "Drupal Community Working Group",
         },
         sameAs: [...SOCIAL_PROFILES],
         knowsAbout: [

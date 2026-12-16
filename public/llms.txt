@@ -1,0 +1,42 @@
+# Alex Burrows
+
+> CTO, Solution Architect & Full-Stack Developer based in Hampshire, United Kingdom (practising through Digidrop Ltd). Over 20 years' experience building reliable enterprise platforms for PwC, BBC, Worldpay, Pfizer, Toyota, National Grid, IHG, Met Police, Coty, and Travelopia.
+
+## Availability
+
+Available for full-stack development, technical leadership / contract CTO engagements, architecture audits, Drupal upgrades and migrations, and practical AI integration. Replies within one working day; works across the UK and remotely worldwide.
+
+## Services
+
+- [Ways we can work together](https://alexburrows.net/#expertise):
+  - **Architecture & platform audit** (1–2 weeks, fixed scope): Review of codebase, hosting, security, and technical debt with a plain-English risk report and prioritised roadmap.
+  - **Technical leadership / CTO** (ongoing, 1–3 days per week): Architecture decisions, hiring, engineering standards, supplier governance, and board reporting.
+  - **Drupal upgrades & migrations** (Drupal 7–11): Upgrades from older Drupal versions, migrations off legacy CMS platforms, or decoupled frontends in React, Next.js, or Astro.
+  - **Hands-on platform delivery**: Production engineering alongside your team in PHP, Drupal, Laravel, Symfony, and TypeScript.
+  - **Practical AI integration**: Integrating Gemini, OpenAI, Claude, and local Ollama models into products and workflows with RAG, vector storage, and guardrails.
+
+## Technical Stack
+
+- **Backend & CMS:** PHP, Drupal, Laravel, Symfony, Node.js, Strapi
+- **Frontend & Mobile:** Next.js, Astro, React, React Native, TypeScript, Tailwind CSS
+- **Languages & APIs:** PHP, TypeScript, JavaScript, GraphQL, REST, HTML, CSS, Bash
+- **AI & LLMs:** Gemini, OpenAI, Claude, Ollama, RAG, LangChain, Vector DBs, Prompt engineering
+- **Databases & Search:** MySQL, PostgreSQL, MariaDB, Elasticsearch, MongoDB
+- **Cloud & DevOps:** AWS, Google Cloud, Upsun, Vercel, Netlify, DigitalOcean, Nginx, Apache, GitHub Actions, GitLab CI, Jenkins
+
+## Drupal & Publications
+
+- Drupal specialist since 2007; 15+ contributed modules focused on APIs and performance.
+- Organised and led DrupalCamp London (400+ attendees); 5+ years on the Drupal Community Working Group (CWG).
+- Author of *Drupal 8 Blueprints* (Packt Publishing): https://www.amazon.co.uk/Drupal-Blueprints-along-creation-professional-grade-ebook/dp/B01AANEHPU
+
+## Links & Contact
+
+- Website: https://alexburrows.net
+- Full LLM reference: https://alexburrows.net/llms-full.txt
+- Email: hello@alexburrows.net
+- LinkedIn: https://linkedin.com/in/alexburrows
+- GitHub: https://github.com/alexburrows
+- Drupal.org: https://www.drupal.org/u/aburrows
+- Medium: https://medium.com/@aburrows
+- Practice: https://digidrop.io

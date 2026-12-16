@@ -1,0 +1,66 @@
+# Alex Burrows — Full Profile & Technical Overview
+
+Canonical URL: https://alexburrows.net
+Location: Hampshire, United Kingdom (available UK-wide and remote)
+Practice: Digidrop Ltd (https://digidrop.io)
+Contact: hello@alexburrows.net
+LinkedIn: https://linkedin.com/in/alexburrows
+
+## Summary
+
+Alex Burrows is a CTO, Solution Architect, and Full-Stack Developer with over 20 years' experience designing, auditing, and delivering enterprise web platforms and digital products. He works directly with engineering teams, founders, and executive stakeholders from discovery through to production, both in leadership/advisory roles and hands-on as a full-stack developer.
+
+## Core Engagement Options
+
+### 01. Architecture & platform audit (1–2 weeks · Fixed scope)
+Independent review of codebase, hosting, security, and technical debt before a major release, migration, or investment. Outputs include a plain-English risk report, a prioritised roadmap, and a walkthrough with the leadership and engineering team.
+
+### 02. Technical leadership / CTO (Ongoing · 1–3 days per week)
+CTO-level direction alongside internal engineers or external suppliers: architecture decisions, hiring support, engineering standards, supplier governance, and board reporting—providing clear technical ownership without taking on a full-time hire.
+
+### 03. Drupal upgrades & migrations (Scoped delivery · Drupal 7–11)
+Upgrades from older Drupal versions, migrations off legacy CMS platforms, or decoupled frontends built with React, Next.js, or Astro. Includes custom module audits, data migration scripts, and clean cutover to production.
+
+### 04. Hands-on platform delivery (Scoped build · Alongside your team)
+Senior full-stack engineering and architecture for regulated or high-traffic systems where downtime is costly, writing production code in PHP, Drupal, Laravel, Symfony, and TypeScript from discovery through to launch.
+
+### 05. Practical AI integration (Scoped delivery · Production AI)
+Integrating Gemini, OpenAI, Claude, and local Ollama models into real products, document workflows, and internal tools. Covers search over private data with RAG and vector storage, sensible guardrails, and evaluation.
+
+## Enterprise Client Experience
+
+Selected organisations Alex Burrows has worked with across regulated, high-traffic, commercial, and public-sector environments:
+- PwC (Professional services)
+- BBC (Media)
+- Worldpay (Fintech)
+- Pfizer (Pharmaceutical)
+- Toyota (Automotive)
+- National Grid (Energy)
+- Also: IHG, Met Police, Coty, Travelopia
+
+## Technology Stack
+
+- Backend & CMS: PHP, Drupal, Laravel, Symfony, Node.js, Strapi
+- Frontend & Mobile: Next.js, Astro, React, React Native, TypeScript, Tailwind CSS
+- Languages & APIs: PHP, TypeScript, JavaScript, GraphQL, REST, HTML, CSS, Bash
+- AI & LLMs: Gemini, OpenAI, Claude, Ollama, RAG, LangChain, Vector DBs, Prompt engineering
+- Databases & Search: MySQL, PostgreSQL, MariaDB, Elasticsearch, MongoDB
+- Cloud & DevOps: AWS, Google Cloud, Upsun, Vercel, Netlify, DigitalOcean, Nginx, Apache, GitHub Actions, GitLab CI, Jenkins
+- Tooling: Git, Composer, npm, Yarn, Figma
+
+## Drupal Specialist Credentials
+
+- Practising Drupal specialist since 2007.
+- Author of *Drupal 8 Blueprints* (Packt Publishing): https://www.amazon.co.uk/Drupal-Blueprints-along-creation-professional-grade-ebook/dp/B01AANEHPU
+- Contributed 15+ modules focused on APIs and performance (https://www.drupal.org/u/aburrows).
+- Organised and led DrupalCamp London (400+ attendees).
+- Served 5+ years on the Drupal Community Working Group (CWG).
+
+## Verified Profiles
+
+- Website: https://alexburrows.net
+- LinkedIn: https://linkedin.com/in/alexburrows
+- GitHub: https://github.com/alexburrows
+- Medium: https://medium.com/@aburrows
+- Drupal.org: https://www.drupal.org/u/aburrows
+- Digidrop Ltd: https://digidrop.io
