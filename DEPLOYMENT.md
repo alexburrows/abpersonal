@@ -15,7 +15,9 @@
    - Go to [Netlify](https://app.netlify.com)
    - Click "Add new site" → "Import an existing project"
    - Choose GitHub and select your repository
-   - Netlify will auto-detect Next.js settings
+   - Build command: `npm run build`
+   - Publish directory: `dist`
+   - Do not install the Next.js runtime plugin
    - Click "Deploy site"
 
 3. **Configure Domain (Optional):**
@@ -47,14 +49,13 @@ The site is pre-configured with `netlify.toml`:
 ```toml
 [build]
   command = "npm run build"
-  publish = ".next"
-
-[[plugins]]
-  package = "@netlify/plugin-nextjs"
+  publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
 ```
+
+This is a static Astro site. Remove **@netlify/plugin-nextjs** if it is installed under Site configuration → Build & deploy → Plugins. That plugin expects a Next.js build and fails when the publish directory is `dist`.
 
 ## Environment Variables
 

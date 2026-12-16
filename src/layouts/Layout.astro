@@ -9,16 +9,46 @@ import "@fontsource/instrument-sans/700.css";
 import "@fontsource/geist-mono/400.css";
 import "@fontsource/geist-mono/500.css";
 import "../styles/globals.css";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  OG_IMAGE_ALT,
+  OG_IMAGE_URL,
+  SITE_NAME,
+  SITE_URL,
+  buildStructuredData,
+} from "@/lib/seo";
 
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
+  ogType?: "website" | "profile";
+  isHome?: boolean;
 }
 
 const {
-  title = "Alex Burrows | CTO & Solution Architect",
-  description = "CTO and Solution Architect with over 20 years' experience building enterprise platforms for PwC, BBC, Pfizer, Toyota, and others. TypeScript, React, Next.js, Drupal, and Laravel.",
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
+  noindex = false,
+  ogType = "website",
+  isHome = false,
 } = Astro.props;
+
+const baseSite = Astro.site ?? new URL(SITE_URL);
+const canonicalUrl = new URL(Astro.url.pathname, baseSite).toString();
+const robotsContent = noindex
+  ? "noindex, follow"
+  : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+
+const structuredData = noindex
+  ? null
+  : buildStructuredData({
+      url: canonicalUrl,
+      title,
+      description,
+      isHome,
+    });
 ---
 
 <!doctype html>
@@ -26,22 +56,61 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
     <meta
       name="keywords"
-      content="Alex Burrows, CTO, Solution Architect, Technical Leadership, TypeScript, React, Next.js, Drupal, Laravel, Enterprise Solutions"
+      content="Alex Burrows, CTO, Solution Architect, Full-Stack Developer, PHP, Drupal, Laravel, Symfony, TypeScript, React, Next.js, Astro, React Native, AI, Gemini, OpenAI, Ollama, RAG, Digidrop"
     />
     <meta name="author" content="Alex Burrows" />
+    <meta name="theme-color" content="#f7f7f6" />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
-    <meta
-      property="og:description"
-      content="CTO and Solution Architect with over 20 years' experience building enterprise platforms for global organisations."
-    />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="/file.svg" />
-    <title>{title}</title>
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={OG_IMAGE_URL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={OG_IMAGE_ALT} />
+
+    {
+      ogType === "profile" && (
+        <>
+          <meta property="profile:first_name" content="Alex" />
+          <meta property="profile:last_name" content="Burrows" />
+          <meta property="profile:username" content="alexburrows" />
+        </>
+      )
+    }
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={OG_IMAGE_URL} />
+    <meta name="twitter:image:alt" content={OG_IMAGE_ALT} />
+
+    {
+      structuredData && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+        />
+      )
+    }
   </head>
   <body class="font-sans antialiased">
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <slot />
   </body>
 </html>

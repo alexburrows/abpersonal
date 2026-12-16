@@ -4,6 +4,9 @@ type ContactPayload = {
   name: string;
   email: string;
   company?: string;
+  topic?: string;
+  timeline?: string;
+  preferredFormat?: string;
   message: string;
   honeypot?: string;
 };
@@ -63,6 +66,9 @@ export async function handleContactPost(request: Request): Promise<Response> {
   const name = sanitise(body.name ?? "", 120);
   const email = sanitise(body.email ?? "", 254);
   const company = sanitise(body.company ?? "", 120);
+  const topic = sanitise(body.topic ?? "", 80);
+  const timeline = sanitise(body.timeline ?? "", 60);
+  const preferredFormat = sanitise(body.preferredFormat ?? "", 60);
   const message = sanitise(body.message ?? "", 5000);
 
   if (!name || !email || !message) {
@@ -81,11 +87,17 @@ export async function handleContactPost(request: Request): Promise<Response> {
 
   const resend = new Resend(apiKey);
 
-  const subject = `Website enquiry from ${name}`;
+  const subject = topic
+    ? `Website enquiry (${topic}) from ${name}`
+    : `Website enquiry from ${name}`;
+
   const text = [
     `Name: ${name}`,
     `Email: ${email}`,
     company ? `Company: ${company}` : null,
+    topic ? `Area: ${topic}` : null,
+    timeline ? `Timeline: ${timeline}` : null,
+    preferredFormat ? `Preferred format: ${preferredFormat}` : null,
     "",
     message,
   ]
@@ -96,6 +108,9 @@ export async function handleContactPost(request: Request): Promise<Response> {
     <p><strong>Name:</strong> ${escapeHtml(name)}</p>
     <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
     ${company ? `<p><strong>Company:</strong> ${escapeHtml(company)}</p>` : ""}
+    ${topic ? `<p><strong>Area:</strong> ${escapeHtml(topic)}</p>` : ""}
+    ${timeline ? `<p><strong>Timeline:</strong> ${escapeHtml(timeline)}</p>` : ""}
+    ${preferredFormat ? `<p><strong>Preferred format:</strong> ${escapeHtml(preferredFormat)}</p>` : ""}
     <p><strong>Message:</strong></p>
     <p>${escapeHtml(message).replace(/\n/g, "<br />")}</p>
   `;

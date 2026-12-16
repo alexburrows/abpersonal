@@ -116,6 +116,34 @@ body {
   color: var(--color-heading);
 }
 
+.skip-link {
+  position: fixed;
+  top: -4rem;
+  left: 1rem;
+  z-index: 60;
+  padding: 0.625rem 1.125rem;
+  border-radius: 9999px;
+  background-color: var(--color-heading);
+  color: var(--color-background);
+  font-family: var(--font-heading), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease-out;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid var(--color-background);
+  outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 @layer base {
   h1,
   h2,
@@ -248,7 +276,8 @@ body {
   box-shadow: inset 0 -2px 0 var(--color-background);
 }
 
-.site-header--inverted .site-header__cta {
+.site-header--inverted .site-header__cta,
+.site-header--inverted .site-header__drawer .btn-primary {
   background-color: var(--color-background);
   color: var(--color-heading);
   border-color: var(--color-background);
@@ -357,6 +386,8 @@ body {
   .timeline__summary,
   .timeline__period,
   .service-list__detail,
+  .service-list__meta,
+  .service-list__deliverable,
   .client-list__industry,
   .tech-list__items,
   .works-more,
@@ -392,6 +423,17 @@ body {
 #contact .link-accent,
 #clients .btn-secondary,
 #contact .btn-secondary {
+  color: var(--tone-on-dark);
+}
+
+#clients .btn-secondary,
+#contact .btn-secondary {
+  border-color: color-mix(in srgb, var(--tone-on-dark) 35%, transparent);
+}
+
+#clients .btn-secondary:hover,
+#contact .btn-secondary:hover {
+  border-color: var(--tone-on-dark);
   color: var(--tone-on-dark);
 }
 
@@ -773,7 +815,16 @@ body {
   padding-top: 0.2rem;
 }
 
+.service-list__meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--muted, var(--color-text-muted));
+}
+
 .service-list__title {
+  margin-top: 0.25rem;
   font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -784,6 +835,25 @@ body {
   font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--color-text-secondary);
+}
+
+.service-list__deliverable {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted, var(--color-text-muted));
+}
+
+.service-list__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink, var(--color-heading));
+  text-decoration-color: color-mix(in srgb, var(--ink, var(--color-heading)) 42%, transparent);
 }
 
 .client-list {

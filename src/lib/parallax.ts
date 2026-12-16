@@ -2,6 +2,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export function initParallax(root: HTMLElement | Document = document) {
+  gsap.registerPlugin(ScrollTrigger);
   gsap.utils.toArray<HTMLElement>("[data-parallax]", root).forEach((el) => {
     const amount = parseFloat(el.getAttribute("data-parallax") || "24");
     const triggerSelector = el.getAttribute("data-parallax-trigger");

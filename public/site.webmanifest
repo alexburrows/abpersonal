@@ -1,0 +1,22 @@
+{
+  "name": "Alex Burrows — CTO & Solution Architect",
+  "short_name": "Alex Burrows",
+  "description": "CTO and Solution Architect with over 20 years' experience building enterprise platforms for global organisations.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f6",
+  "theme_color": "#1b1d1c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

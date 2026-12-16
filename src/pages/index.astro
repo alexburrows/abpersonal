@@ -13,10 +13,10 @@ import Contact from "@/components/sections/Contact.astro";
 import PageAnimations from "@/components/PageAnimations";
 ---
 
-<Layout>
+<Layout ogType="profile" isHome={true}>
   <div class="min-h-screen bg-background text-foreground">
     <SiteHeader client:load />
-    <main class="page-main">
+    <main id="main-content" class="page-main">
       <Hero />
       <Help />
       <Experience />

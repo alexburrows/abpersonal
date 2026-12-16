@@ -1,10 +1,12 @@
+import { openContactDrawer, PUBLIC_CONTACT_EMAIL } from "@/lib/booking";
+
 type FooterEmailButtonProps = {
   className?: string;
 };
 
 export function FooterEmailButton({ className }: FooterEmailButtonProps) {
   const handleClick = () => {
-    window.dispatchEvent(new CustomEvent("open-consultation-modal"));
+    openContactDrawer();
   };
 
   const baseClasses =
@@ -17,7 +19,7 @@ export function FooterEmailButton({ className }: FooterEmailButtonProps) {
       className={[baseClasses, className].filter(Boolean).join(" ")}
       aria-label="Open contact form"
     >
-      hello@alexburrows.net
+      {PUBLIC_CONTACT_EMAIL}
     </button>
   );
 }

@@ -1,19 +1,71 @@
 ---
-const helpItems = [
+import type { BookingTopic } from "@/lib/booking";
+
+type EngagementOffer = {
+  index: string;
+  title: string;
+  cadence: string;
+  detail: string;
+  deliverable: string;
+  cta: string;
+  topic: BookingTopic;
+};
+
+const offers: EngagementOffer[] = [
   {
     index: "01",
-    title: "Technical leadership",
-    detail: "CTO-level direction, team standards, and delivery accountability.",
+    title: "Architecture & platform audit",
+    cadence: "1–2 weeks · Fixed scope",
+    detail:
+      "A review of your codebase, hosting, security, and technical debt before a major release, migration, or investment.",
+    deliverable:
+      "You get a plain-English risk report, a prioritised roadmap, and a walkthrough with your team.",
+    cta: "Request an audit",
+    topic: "Architecture & audit",
   },
   {
     index: "02",
-    title: "Solution architecture",
-    detail: "Secure, scalable systems for regulated and high-traffic environments.",
+    title: "Technical leadership / CTO",
+    cadence: "Ongoing · 1–3 days per week",
+    detail:
+      "CTO-level direction alongside your engineers or external suppliers: architecture decisions, hiring, standards, and board reporting.",
+    deliverable:
+      "Clear technical ownership without taking on a full-time hire.",
+    cta: "Check leadership availability",
+    topic: "Technical leadership / CTO",
   },
   {
     index: "03",
-    title: "Enterprise delivery",
-    detail: "Drupal, Laravel, TypeScript, and modern frontends in production.",
+    title: "Drupal upgrades & migrations",
+    cadence: "Scoped delivery · Drupal 7–11",
+    detail:
+      "Upgrades from older Drupal versions, migrations off legacy CMS platforms, or decoupled frontends built with React, Next.js, or Astro.",
+    deliverable:
+      "Module audits, data migration scripts, and a clean cutover to production.",
+    cta: "Plan a migration",
+    topic: "Drupal & migrations",
+  },
+  {
+    index: "04",
+    title: "Hands-on platform delivery",
+    cadence: "Scoped build · Alongside your team",
+    detail:
+      "Senior engineering and architecture for regulated or high-traffic systems where downtime is costly.",
+    deliverable:
+      "Production code in PHP, Drupal, Laravel, Symfony, and TypeScript from discovery through to launch.",
+    cta: "Discuss a build",
+    topic: "Enterprise delivery",
+  },
+  {
+    index: "05",
+    title: "Practical AI integration",
+    cadence: "Scoped delivery · Production AI",
+    detail:
+      "Integrating Gemini, OpenAI, Claude, and local Ollama models into real products, document workflows, and internal tools.",
+    deliverable:
+      "Search over your own data with RAG, vector storage, sensible guardrails, and evaluation.",
+    cta: "Discuss an AI project",
+    topic: "AI & LLM integration",
   },
 ];
 ---
@@ -21,15 +73,15 @@ const helpItems = [
 <section id="expertise" class="section-pad page-section">
   <div class="shell help-section">
     <div class="help-section__copy" data-reveal-x>
-      <h2 class="help-section__heading font-heading">What I help with</h2>
+      <h2 class="help-section__heading font-heading">Ways we can work together</h2>
       <p class="help-section__text">
         Senior technical leadership for organisations that cannot afford fragile
-        platforms, from architecture and roadmaps through to hands-on delivery
-        when the deadline is real.
+        platforms, from short architecture audits through to ongoing leadership
+        and hands-on delivery.
       </p>
       <p class="help-section__text">
-        Engagements are usually consulting, contract leadership, or focused
-        build work alongside your existing team.
+        Start with a 1–2 week audit, or book a 20-minute call to work out what
+        your team actually needs.
       </p>
 
       <dl class="help-section__stats">
@@ -42,16 +94,37 @@ const helpItems = [
           <dd class="help-section__stat-value font-heading">PwC to BBC</dd>
         </div>
       </dl>
+
+      <div class="mt-8">
+        <button
+          type="button"
+          data-open-contact
+          data-contact-topic="Architecture & audit"
+          class="btn btn-primary link-arrow"
+        >
+          Book a 20-minute call
+        </button>
+      </div>
     </div>
 
     <ol class="service-list" data-reveal-stagger>
       {
-        helpItems.map((item) => (
+        offers.map((offer) => (
           <li class="service-list__item">
-            <span class="service-list__index">{item.index}</span>
+            <span class="service-list__index">{offer.index}</span>
             <div>
-              <h3 class="service-list__title font-heading">{item.title}</h3>
-              <p class="service-list__detail">{item.detail}</p>
+              <p class="service-list__meta">{offer.cadence}</p>
+              <h3 class="service-list__title font-heading">{offer.title}</h3>
+              <p class="service-list__detail">{offer.detail}</p>
+              <p class="service-list__deliverable">{offer.deliverable}</p>
+              <button
+                type="button"
+                data-open-contact
+                data-contact-topic={offer.topic}
+                class="link-accent link-arrow service-list__cta"
+              >
+                {offer.cta}
+              </button>
             </div>
           </li>
         ))

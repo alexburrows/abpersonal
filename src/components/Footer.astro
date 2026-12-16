@@ -1,18 +1,18 @@
 ---
 import { FooterEmailButton } from "@/components/FooterEmailButton";
+import { primaryNavLinks } from "@/lib/nav-links";
 
 const currentYear = new Date().getFullYear();
 
-const navLinks = [
-  { name: "Services", href: "#expertise" },
-  { name: "Clients", href: "#clients" },
-  { name: "Experience", href: "#experience" },
-  { name: "Drupal", href: "#drupal" },
-  { name: "Contact", href: "#contact" },
-];
+const navLinks = primaryNavLinks
+  .filter((link) => link.sectionId !== "top")
+  .map((link) => ({
+    name: link.label,
+    href: `/${link.href}`,
+  }));
 
 const profiles = [
-  { label: "LinkedIn", url: "https://www.linkedin.com/in/alexburrows/" },
+  { label: "LinkedIn", url: "https://linkedin.com/in/alexburrows" },
   { label: "GitHub", url: "https://github.com/alexburrows" },
   { label: "Medium", url: "https://medium.com/@aburrows" },
   { label: "Drupal.org", url: "https://www.drupal.org/u/aburrows" },
@@ -34,7 +34,7 @@ const profiles = [
       <p class="site-logo site-logo--footer font-heading">Alex Burrows</p>
       <p class="site-footer__location">
         Hampshire, United Kingdom<br />
-        Available for consulting and contract leadership
+        Available as a full-stack developer, consultant and contract leadership
       </p>
     </div>
 
@@ -61,7 +61,7 @@ const profiles = [
               <a
                 href={profile.url}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 class="site-footer__link"
               >
                 {profile.label}
@@ -85,6 +85,17 @@ const profiles = [
 
   <div class="shell site-footer__legal">
     <p>© {currentYear} Alex Burrows</p>
-    <p>CTO & Solution Architect</p>
+    <p>CTO, Solution Architect &amp; Full-Stack Developer</p>
+    <p class="sm:ml-auto">
+      Built with love using{" "}
+      <a
+        href="https://astro.build"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline decoration-current/40 underline-offset-2 hover:text-heading"
+      >
+        Astro.js
+      </a>
+    </p>
   </div>
 </footer>

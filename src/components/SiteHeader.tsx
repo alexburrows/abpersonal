@@ -1,24 +1,40 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { primaryNavLinks, sectionIds } from "@/lib/nav-links";
 import { scrollToSection } from "@/lib/smooth-scroll";
+import { openContactDrawer } from "@/lib/booking";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faTimes } from "@fortawesome/free-solid-svg-icons";
 
 export default function SiteHeader() {
   const [activeSection, setActiveSection] = useState("top");
   const [isOpen, setIsOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
+  const progressBarRef = useRef<HTMLSpanElement>(null);
+  const progressTrackRef = useRef<HTMLDivElement>(null);
 
   const closeMenu = useCallback(() => setIsOpen(false), []);
 
+  const openContactModal = useCallback(() => {
+    openContactDrawer();
+    closeMenu();
+  }, [closeMenu]);
+
   const handleNavClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
-    sectionId: string
+    sectionId: string,
+    href: string
   ) => {
+    if (!document.getElementById(sectionId)) {
+      closeMenu();
+      return;
+    }
+
     event.preventDefault();
     scrollToSection(sectionId);
     setActiveSection(sectionId);
+    if (window.location.hash !== href) {
+      history.replaceState(null, "", href);
+    }
     closeMenu();
   };
 
@@ -51,8 +67,20 @@ export default function SiteHeader() {
   useEffect(() => {
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(max > 0 ? window.scrollY / max : 0);
-      setIsScrolled(window.scrollY > 24);
+      const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${progress})`;
+      }
+      if (progressTrackRef.current) {
+        progressTrackRef.current.setAttribute(
+          "aria-valuenow",
+          String(Math.round(progress * 100))
+        );
+      }
+
+      const scrolled = window.scrollY > 24;
+      setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
     };
 
     onScroll();
@@ -61,9 +89,21 @@ export default function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = "";
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen]);
 
@@ -78,11 +118,12 @@ export default function SiteHeader() {
           <ul className="site-nav__list">
             {primaryNavLinks.map((link) => {
               const isActive = activeSection === link.sectionId;
+              const resolvedHref = `/${link.href}`;
               return (
                 <li key={link.href}>
                   <a
-                    href={link.href}
-                    onClick={(event) => handleNavClick(event, link.sectionId)}
+                    href={resolvedHref}
+                    onClick={(event) => handleNavClick(event, link.sectionId, link.href)}
                     className={
                       isActive
                         ? "site-nav__link site-nav__link--active"
@@ -101,12 +142,9 @@ export default function SiteHeader() {
         <button
           type="button"
           className="btn btn-primary site-header__cta link-arrow"
-          onClick={() => {
-            window.dispatchEvent(new CustomEvent("open-consultation-modal"));
-            closeMenu();
-          }}
+          onClick={openContactModal}
         >
-          Start a project
+          Book me
         </button>
 
         <button
@@ -114,6 +152,7 @@ export default function SiteHeader() {
           className="site-header__menu"
           aria-label={isOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={isOpen}
+          aria-controls="mobile-navigation-drawer"
           onClick={() => setIsOpen((open) => !open)}
         >
           <FontAwesomeIcon icon={isOpen ? faTimes : faBars} className="h-4 w-4" />
@@ -121,15 +160,20 @@ export default function SiteHeader() {
       </div>
 
       {isOpen && (
-        <nav className="site-header__drawer" aria-label="Mobile">
+        <nav
+          id="mobile-navigation-drawer"
+          className="site-header__drawer"
+          aria-label="Mobile"
+        >
           <ul className="site-header__drawer-list">
             {primaryNavLinks.map((link) => {
               const isActive = activeSection === link.sectionId;
+              const resolvedHref = `/${link.href}`;
               return (
                 <li key={link.href}>
                   <a
-                    href={link.href}
-                    onClick={(event) => handleNavClick(event, link.sectionId)}
+                    href={resolvedHref}
+                    onClick={(event) => handleNavClick(event, link.sectionId, link.href)}
                     className={
                       isActive
                         ? "site-header__drawer-link site-header__drawer-link--active"
@@ -142,18 +186,26 @@ export default function SiteHeader() {
               );
             })}
           </ul>
+          <button
+            type="button"
+            className="btn btn-primary mt-4 w-full link-arrow"
+            onClick={openContactModal}
+          >
+            Book me
+          </button>
         </nav>
       )}
 
       <div
+        ref={progressTrackRef}
         className="site-header__progress"
         role="progressbar"
         aria-label="Page progress"
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-valuenow={Math.round(scrollProgress * 100)}
+        aria-valuenow={0}
       >
-        <span style={{ transform: `scaleX(${scrollProgress})` }} />
+        <span ref={progressBarRef} />
       </div>
     </header>
   );
